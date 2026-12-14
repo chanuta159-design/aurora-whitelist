@@ -80,14 +80,6 @@
     "lastRequestedAt": "2026-10-20T19:37:15.588Z"
   },
   {
-    "packageName": "com.mogy.dafyomi",
-    "title": "הדף היומי",
-    "iconUrl": "https://play-lh.googleusercontent.com/hV1IL92HqkZM41VJA9jYpxtDQM6Nl_eJFheqACyLLEgEmjBOw8wj_3sHKifkYCZV8tKPhYFQ4zGlA-Yzw8K40kk",
-    "requestCount": 1,
-    "firstRequestedAt": "2026-10-21T12:45:33.229Z",
-    "lastRequestedAt": "2026-10-21T12:45:33.229Z"
-  },
-  {
     "packageName": "com.google.android.apps.tips",
     "title": "My Pixel app",
     "iconUrl": "https://play-lh.googleusercontent.com/LyC33VYySD8XpqyUNGZaNK_p5YgNkPhYlwrgBRuj9bFCXnjX1jcIifxiu2yQgLpz0s-zK4S2sv7E9ZBWjCi6",
@@ -118,13 +110,5 @@
     "requestCount": 1,
     "firstRequestedAt": "2026-11-05T15:25:27.046Z",
     "lastRequestedAt": "2026-11-05T15:25:27.046Z"
-  },
-  {
-    "packageName": "mdy.shiurim.heb.com",
-    "title": "הרב אלי סטפנסקי - MDY שיעורי",
-    "iconUrl": "https://play-lh.googleusercontent.com/7AKzFAFJUfHRpCp72lql7beDf-Al49_TH4StyNuXgqVIlw8nvh9Orp_aqeO0qRdQHgEsa57rfGiTwN949zLG",
-    "requestCount": 1,
-    "firstRequestedAt": "2026-12-14T09:58:54.418Z",
-    "lastRequestedAt": "2026-12-14T09:58:54.418Z"
   }
 ]
