@@ -48,13 +48,13 @@
   "פיננסים, בנקים ותשלומים": [
     "com.bnhp.payments.paymentsapp",
     "com.payboxapp",
+    "il.co.yahav.mobbanking",
     "com.leumi.leumiwallet",
     "com.ideomobile.discount",
+    "com.ideomobile.leumicard",
     "com.fibi.nativeapp",
-    "il.co.yahav.mobbanking",
     "com.pepper.ldb",
     "com.MizrahiTefahot.nh",
-    "com.ideomobile.leumicard",
     "com.libra.chik",
     "com.swiich.rlw"
   ],
@@ -106,9 +106,9 @@
     "com.cheetahcx.app",
     "com.soundcorset.client.android",
     "com.bork.dsp.datuna",
-    "com.google.android.apps.photos",
     "com.adsk.sketchbook",
     "com.spotify.music",
+    "com.google.android.apps.photos",
     "com.oceanwing.soundcore",
     "com.google.android.apps.chromecast.app",
     "com.rbs.kosheradio",
@@ -119,7 +119,8 @@
     "il.idf.zuzu",
     "com.shift.idf",
     "com.idf.mitgaisim",
-    "gov.idf.nodoots"
+    "gov.idf.nodoots",
+    "il.idf.idfcertwallet"
   ],
   "כלים": [
     "com.osapps.airremote",
