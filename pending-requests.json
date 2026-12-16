@@ -110,5 +110,13 @@
     "requestCount": 1,
     "firstRequestedAt": "2026-11-05T15:25:27.046Z",
     "lastRequestedAt": "2026-11-05T15:25:27.046Z"
+  },
+  {
+    "packageName": "il.idf.idfcertwallet",
+    "title": "הארנק הצה\"לי",
+    "iconUrl": "https://play-lh.googleusercontent.com/Hk6VDV_xiZxDfFTcHTRXLyhnwFf2bFM4w5eNk6GWAyi18n4kMQqzanQybt-XwmvgdfWXhk-AGzn3IcTLXiaz",
+    "requestCount": 1,
+    "firstRequestedAt": "2026-12-16T14:33:12.856Z",
+    "lastRequestedAt": "2026-12-16T14:33:12.856Z"
   }
 ]
