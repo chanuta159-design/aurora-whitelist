@@ -10,8 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let appIcons = {}; 
     let categorizedData = {};
     let pendingRequests = [];
+    let appSources = [];
+    let appSourcesModified = false;
 
-    let catFileSHA = null, fileSHA = null, namesFileSHA = null, iconsFileSHA = null, requestsFileSHA = null;
+    let catFileSHA = null, fileSHA = null, namesFileSHA = null, iconsFileSHA = null, requestsFileSHA = null, sourcesFileSHA = null;
     let debounceTimer, githubToken = null, githubUser = '', githubRepo = '';
     
     let cfopuserAppsCatalog = [];
@@ -132,19 +134,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'request-card';
             
+            const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
             const count = req.requestCount || 1;
             const displayName = req.title || req.packageName;
+            const isCustom = req.type === 'CUSTOM' && req.customApp;
+            const customBadge = isCustom ? `<span class="request-counter" style="background:#dbeafe;color:#1d4ed8;">📦 APK עצמאי</span>` : '';
+            const customMeta = isCustom && req.repo ? ` <a href="https://github.com/${esc(req.repo)}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-size:11px;text-decoration:none;">(${esc(req.repo)} v${esc(req.versionName || '1.0.0')})</a>` : '';
             let iconSrc = req.iconUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.charAt(0))}&background=e2e8f0&color=4f46e5&bold=true`;
 
             card.innerHTML = `
                 <div class="request-card-info">
-                    <img src="${iconSrc}" class="app-icon" alt="${displayName}" loading="lazy" />
-                    <div class="app-info" title="${displayName}\n${req.packageName}">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <strong>${displayName}</strong>
+                    <img src="${esc(iconSrc)}" class="app-icon" alt="${esc(displayName)}" loading="lazy" />
+                    <div class="app-info" title="${esc(displayName)}\n${esc(req.packageName)}">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <strong>${esc(displayName)}</strong>
+                            ${customBadge}
                             <span class="request-counter">🔥 ${count} ${count > 1 ? 'בקשות' : 'בקשה'}</span>
                         </div>
-                        <small>${req.packageName}</small>
+                        <small>${esc(req.packageName)}${customMeta}</small>
                     </div>
                 </div>
                 <div class="request-actions">
@@ -154,6 +161,17 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             card.querySelector('.btn-sm-approve').addEventListener('click', () => {
+                if (isCustom) {
+                    const entry = { ...req.customApp, lastUpdated: new Date().toISOString() };
+                    const sIdx = appSources.findIndex(a => a.packageName === entry.packageName);
+                    if (sIdx > -1) {
+                        appSources[sIdx] = { ...appSources[sIdx], ...entry };
+                    } else {
+                        entry.addedAt = entry.lastUpdated;
+                        appSources.push(entry);
+                    }
+                    appSourcesModified = true;
+                }
                 addApp(req.packageName, displayName, req.iconUrl);
                 pendingRequests = pendingRequests.filter(r => r.packageName !== req.packageName);
                 renderPendingRequests();
@@ -381,12 +399,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const headers = { 'Authorization': `token ${githubToken}` };
         try {
-            const [packageRes, namesRes, catRes, iconsRes, requestsRes] = await Promise.all([
+            const [packageRes, namesRes, catRes, iconsRes, requestsRes, sourcesRes] = await Promise.all([
                 fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/whitelist.json`, { headers }),
                 fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/app-names.json`, { headers }),
                 fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/categorized-whitelist.json`, { headers }),
                 fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/app-icons.json`, { headers }).catch(() => ({ ok: false })),
-                fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/pending-requests.json`, { headers }).catch(() => ({ ok: false }))
+                fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/pending-requests.json`, { headers }).catch(() => ({ ok: false })),
+                fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/contents/app-sources.json`, { headers }).catch(() => ({ ok: false }))
             ]);
 
             if (packageRes.ok) {
@@ -418,6 +437,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 requestsFileSHA = data.sha;
                 pendingRequests = JSON.parse(decodeUnicode(data.content));
             } else { requestsFileSHA = null; pendingRequests = []; }
+
+            if (sourcesRes.ok) {
+                const data = await sourcesRes.json();
+                sourcesFileSHA = data.sha;
+                appSources = JSON.parse(decodeUnicode(data.content));
+            } else { sourcesFileSHA = null; appSources = []; }
+            appSourcesModified = false;
 
             const allCategorizedPkgs = Object.values(categorizedData).flat();
             allCategorizedPkgs.forEach(pkg => {
@@ -560,6 +586,10 @@ document.addEventListener('DOMContentLoaded', () => {
             namesFileSHA = await saveFile('app-names.json', appNames, namesFileSHA, 'Update apps names') || namesFileSHA;
             catFileSHA = await saveFile('categorized-whitelist.json', categorizedData, catFileSHA, 'Update categorized board') || catFileSHA;
             iconsFileSHA = await saveFile('app-icons.json', appIcons, iconsFileSHA, 'Update app icons mapping') || iconsFileSHA;
+            if (appSourcesModified) {
+                sourcesFileSHA = await saveFile('app-sources.json', appSources, sourcesFileSHA, 'Approve custom app source') || sourcesFileSHA;
+                appSourcesModified = false;
+            }
             requestsFileSHA = await saveFile('pending-requests.json', pendingRequests, requestsFileSHA, 'Sync pending requests') || requestsFileSHA;
 
             renderPendingRequests();
