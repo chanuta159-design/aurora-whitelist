@@ -32,5 +32,20 @@
     "versionName": "1.0",
     "repo": "chanuta159-design/mishnat",
     "lastUpdated": "2026-09-21T21:52:55.594Z"
+  },
+  {
+    "packageName": "com.teamtasks.webview",
+    "source": "CUSTOM",
+    "name": "משימות צוות",
+    "name_en": "Team Tasks",
+    "category": "כלים",
+    "description": "רשימת המשימות היומית של הצוות. נפתח רק דף המשימות, בלי דפדפן ובלי גישה לאתרים אחרים. הכניסה לעובדי הצוות בלבד.",
+    "iconUrl": "https://raw.githubusercontent.com/aha248-coder/team-tasks-webview/v1.0.0/icon.png",
+    "downloadUrl": "https://github.com/aha248-coder/team-tasks-webview/releases/download/v1.0.0/app-release.apk",
+    "size": 4678334,
+    "versionName": "1.0.0",
+    "repo": "aha248-coder/team-tasks-webview",
+    "lastUpdated": "2026-12-29T10:15:52.691Z",
+    "addedAt": "2026-12-29T10:15:52.691Z"
   }
 ]
